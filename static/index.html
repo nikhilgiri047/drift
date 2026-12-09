@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drift — OpenAPI Contract Diff</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="aurora"></div>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo">drift</span>
+    <span class="brand-name">DRIFT</span>
+    <span class="brand-sub">api contract diff</span>
+  </div>
+  <div class="topbar-right"><span id="status" class="status">ready</span></div>
+</header>
+<main>
+  <section class="card">
+    <h2>Compare specs</h2>
+    <div class="row">
+      <button id="loadSample" class="ghost">Load sample</button>
+      <button id="runDiff" class="primary">Diff</button>
+    </div>
+    <div class="split">
+      <div class="pane">
+        <label>Old spec (JSON)</label>
+        <textarea id="oldSpec" rows="18" spellcheck="false"></textarea>
+      </div>
+      <div class="pane">
+        <label>New spec (JSON)</label>
+        <textarea id="newSpec" rows="18" spellcheck="false"></textarea>
+      </div>
+    </div>
+  </section>
+
+  <section class="grid" id="summarySection" hidden>
+    <div class="card">
+      <h2>Summary</h2>
+      <div class="stats">
+        <div class="stat"><span class="k">Total</span><span class="v" id="sTotal">—</span></div>
+        <div class="stat"><span class="k">Breaking</span><span class="v bad" id="sBreaking">—</span></div>
+        <div class="stat"><span class="k">Non-breaking</span><span class="v" id="sNon">—</span></div>
+        <div class="stat"><span class="k">Info</span><span class="v" id="sInfo">—</span></div>
+        <div class="stat"><span class="k">Impact score</span><span class="v" id="sImpact">—</span></div>
+        <div class="stat"><span class="k">Semver</span><span class="v" id="sSemver">—</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Severity filter</h2>
+      <div class="row">
+        <button class="ghost sev" data-sev="all">All</button>
+        <button class="ghost sev" data-sev="breaking">Breaking</button>
+        <button class="ghost sev" data-sev="non-breaking">Non-breaking</button>
+        <button class="ghost sev" data-sev="info">Info</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" id="findingsSection" hidden>
+    <h2>Findings</h2>
+    <div id="findings" class="findings"></div>
+  </section>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>
