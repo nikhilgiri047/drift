@@ -2,6 +2,11 @@
 
 Offline OpenAPI 3.x contract diff.
 
+![tests](https://img.shields.io/badge/tests-3%20passing-brightgreen)
+![runtime deps](https://img.shields.io/badge/runtime%20deps-0-blue)
+![network](https://img.shields.io/badge/network-offline-lightgrey)
+![license](https://img.shields.io/badge/license-MIT-green)
+
 One Node process. Zero npm dependencies. Zero network calls.
 
 ## What it does
@@ -32,6 +37,9 @@ npm start          # http://127.0.0.1:8060
 - Light and dark themes, 360px layout, strict CSP
 
 ## Why it matters
+
+## Contributing
+See CONTRIBUTING.md.
 
 Most API diff tools only show raw differences. Drift classifies every change and tells you whether the version bump matches the changes — so you can ship the right semver bump first time.
 
